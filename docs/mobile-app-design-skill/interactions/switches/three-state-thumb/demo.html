@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-state switch · HTML demo</title>
+<style>
+  :root { color-scheme: light dark; --surface:#fff; --ink:#192033; --quiet:#505a71; --edge:#71788b;
+    --on:#b0c6ff; --on-thumb:#002e69; --check:#fff; --focus:#2258bf; }
+  @media (prefers-color-scheme: dark) {
+    :root { --surface:#151925; --ink:#f2f4ff; --quiet:#bcc4d8; --edge:#a5aec5; --focus:#a8c3ff; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--surface); color:var(--ink); font:1rem/1.5 system-ui,sans-serif; }
+  main { width:min(100%,36rem); margin:3rem auto; padding:0 1rem; }
+  h1 { font-size:clamp(1.6rem,6vw,2.4rem); line-height:1.13; }
+  p, small { color:var(--quiet); }
+  .row { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) auto;
+    align-items:center; gap:1rem; min-block-size:56px; padding:.7rem .45rem;
+    border-block-start:1px solid var(--edge); cursor:pointer; }
+  .row:last-child { border-block-end:1px solid var(--edge); }
+  .row small { display:block; }
+  /* The native switch covers the full row. It stays in the focus order and owns the checked state. */
+  .control { position:absolute; inset:0; z-index:1; inline-size:100%; block-size:100%; margin:0; opacity:0; cursor:inherit; }
+  .track { position:relative; display:block; grid-column:2; grid-row:1; inline-size:52px; block-size:32px;
+    border-radius:999px; box-shadow:inset 0 0 0 2px var(--edge); background:var(--surface);
+    transition:background-color 140ms,box-shadow 140ms; }
+  .thumb { position:absolute; inset-block-start:50%; inset-inline-start:8px; translate:0 -50%;
+    display:grid; place-items:center; inline-size:16px; block-size:16px; border-radius:50%;
+    background:var(--edge); color:var(--check);
+    transition:inline-size 150ms ease-out,block-size 150ms ease-out,
+      inset-inline-start 150ms cubic-bezier(.2,.8,.25,1.12),background-color 140ms; }
+  .thumb svg { inline-size:14px; block-size:14px; opacity:0; transition:opacity 100ms; }
+  .control:checked ~ .track { background:var(--on); box-shadow:none; }
+  .control:checked ~ .track .thumb { inset-inline-start:24px; inline-size:24px; block-size:24px; background:var(--on-thumb); }
+  .control:checked ~ .track svg { opacity:1; }
+  .control:enabled:active ~ .track .thumb { inline-size:28px; block-size:28px; inset-inline-start:2px; }
+  .control:enabled:checked:active ~ .track .thumb { inset-inline-start:22px; }
+  .control:focus-visible ~ .track { outline:3px solid var(--focus); outline-offset:3px; }
+  .disabled { cursor:not-allowed; }
+  .control:disabled ~ .track { opacity:.64; }
+  @media (prefers-reduced-motion: reduce) {
+    .track,.thumb,.thumb svg { transition:none; }
+    .control:enabled:active ~ .track .thumb { outline:2px solid currentColor; outline-offset:-3px; }
+    .control:enabled:not(:checked):active ~ .track .thumb { inline-size:16px; block-size:16px; inset-inline-start:8px; }
+    .control:enabled:checked:active ~ .track .thumb { inline-size:24px; block-size:24px; inset-inline-start:24px; }
+  }
+  @media (forced-colors: active) {
+    .track { box-shadow:none; outline:2px solid ButtonText; outline-offset:-2px; }
+    .thumb { forced-color-adjust:none; background:ButtonText; color:HighlightText; }
+    .control:checked ~ .track .thumb { background:Highlight; }
+    .control:disabled ~ .track { outline-color:GrayText; }
+    .control:focus-visible ~ .track { outline:3px solid Highlight; outline-offset:3px; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Three-state switch</h1>
+<p>Press and hold either enabled switch, then release. Pressing gives feedback; releasing normally changes the setting. Use Tab and Space to try it without a pointer. This demo doesn’t save preferences.</p>
+<div aria-label="Example preferences" role="group">
+<label class="row">
+<input class="control" type="checkbox" role="switch" aria-labelledby="sounds-name">
+<span><strong id="sounds-name">Sound effects</strong><small>Play a short sound for app actions.</small></span>
+<span class="track" aria-hidden="true"><span class="thumb"><svg viewBox="0 0 16 16" fill="none"><path d="m3.3 8 3.2 3.1 6.2-6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+</label>
+<label class="row">
+<input class="control" type="checkbox" role="switch" aria-labelledby="summary-name" checked>
+<span><strong id="summary-name">Weekly summary</strong><small>Show a recap in the app.</small></span>
+<span class="track" aria-hidden="true"><span class="thumb"><svg viewBox="0 0 16 16" fill="none"><path d="m3.3 8 3.2 3.1 6.2-6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+</label>
+<label class="row disabled">
+<input class="control" type="checkbox" role="switch" aria-labelledby="schedule-name" aria-describedby="schedule-hint" disabled>
+<span><strong id="schedule-name">Scheduled reminders</strong><small id="schedule-hint">Unavailable in this demo.</small></span>
+<span class="track" aria-hidden="true"><span class="thumb"></span></span>
+</label>
+</div>
+</main>
+</body>
+</html>

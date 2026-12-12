@@ -1,0 +1,3 @@
+# Rocker switch styling
+
+The clip's ON/OFF rocker appears to tilt across a central hinge. Use as a visual variant for one binary in-place setting, not a set of tabs, two separate actions, or a button that opens another page. Default to a standard switch for daily settings. If using the hardware metaphor, keep a stable label like “Sound effects” and one accessible switch state; the two ends are not two keyboard stops. Don't rely on a colored LED, and don't assume red means On. Keep the current position readable without motion, with a large hit target and a visible focus indicator. If saving fails, communicate that instead of leaving a false On state. [shadcn/ui Switch](https://ui.shadcn.com/docs/components/base/switch) is a behavior reference.

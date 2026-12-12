@@ -1,0 +1,5 @@
+# Optional warning hatch
+
+The clip uses red diagonal stripes that grow more visible near Delete project. This is a styling variant of the [danger zone](../README.md), not a new confirmation pattern. Start with a clear section title, exact action and consequence. If the area still blends into ordinary settings, try a subtle tint or hatch at the edge, with the text and button on a clear surface. Don't add movement, make Delete look like the main page action or use the treatment for ordinary cancel/remove actions that can easily be undone.
+
+Use a separate decorative layer; a repeating diagonal gradient provides the hatch and a linear mask can fade it toward one edge. Check the panel with decoration hidden and in light/dark and forced colors. Keep the safe cancel and explicit confirmation for irreversible actions; [shadcn/ui Alert Dialog](https://ui.shadcn.com/docs/components/base/alert-dialog) is a behavior reference, not a substitute for precise consequence copy. [Magic UI Striped Pattern](https://magicui.design/docs/components/striped-pattern) is a visual reference only.

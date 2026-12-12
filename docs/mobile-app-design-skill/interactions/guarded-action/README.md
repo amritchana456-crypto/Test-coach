@@ -1,0 +1,5 @@
+# Guarded action
+
+The clip's Flip-Guard Deploy shows a covered control, a ready state after lifting the cover, then a separate Deploy action. This is a separate arming step, not [holding](../hold-to-confirm/README.md), [sliding](../slide-to-confirm/README.md), or authorizing with a permission check.
+
+Use only when accidental activation is consequential and the extra step is worth it. For example, a publishing tool can show “Review publish” and then the explicit “Publish to everyone” action. Default to the familiar [shadcn/ui Alert Dialog](https://ui.shadcn.com/docs/components/base/alert-dialog) for rare consequential actions. If the physical-cover metaphor fits, make the first step available as a labeled button, show the target and consequence while ready, and keep a visible cancel. Lifting the cover must never perform the action. Reset on cancel or changed target. Show pending after confirmation and publish success only after confirmation from the system. Check keyboard, touch, reduced motion, cancellation and repeated activation.

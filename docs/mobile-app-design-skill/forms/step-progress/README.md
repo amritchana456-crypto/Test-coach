@@ -1,0 +1,3 @@
+# Step progress with a connector
+
+Checkout in the clip fills a connector and highlights the next step. Use a short labeled list for an actual multi-step flow. Mark the current step (on web, [aria-current="step"](https://www.w3.org/TR/wai-aria-1.2/#aria-current)) and show completed steps in text or with accessible status, not just color. Advance state only after the current step passes its required checks; the next step must not wait for the line to finish. The 400 ms fill is a clip example. Handle Back, skipped optional steps and validation failure. At narrow widths, “Step 2 of 3: Shipping” may be clearer than three small connected labels. This is workflow position, not a byte-based progress bar.

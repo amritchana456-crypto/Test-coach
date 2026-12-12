@@ -1,0 +1,3 @@
+# Map pin landing
+
+A marker drops and rebounds over a chosen location. Anchor its tip to the map point; animate a child visual so bounce doesn't update the actual location or break map panning. Use it for newly placed or selected pins if the movement helps users spot the place. Do not bounce all markers on load or claim the location is saved before confirmation. Offer a stable label and non-map way to confirm or edit the place. Show a static pin with reduced motion. The clip's 200 ms and two rebounds are not defaults. [Google Maps custom markers](https://developers.google.com/maps/documentation/javascript/advanced-markers/html-markers) are an example of a marker with customizable visual content.

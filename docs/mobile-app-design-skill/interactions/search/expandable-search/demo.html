@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expandable exercise search</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:1rem/1.5 system-ui,sans-serif;background:#101217;color:#f5f7fb}
+main{max-inline-size:34rem;margin:10vh auto;padding-inline:1rem}
+h1{font-size:clamp(1.5rem,5vw,2.1rem);margin-block-end:.35rem}
+p{margin-block-start:0;color:#bdc7d4}
+.search{min-block-size:15rem;padding:1rem;border-radius:1rem;background:#1a222b;border:1px solid #405062}
+.pill{display:flex;align-items:center;gap:.2rem;inline-size:48px;min-block-size:48px;overflow:hidden;border-radius:2rem;color:#101217;background:#e8f4ef;transition:inline-size 180ms ease-out}
+.search.open .pill{inline-size:100%}
+button{font:inherit;cursor:pointer}
+.round{flex:0 0 48px;inline-size:48px;min-block-size:48px;border:0;border-radius:2rem;background:#b9f4dc;color:#132526;display:grid;place-items:center}
+.round svg{inline-size:22px;block-size:22px;pointer-events:none}
+.round:focus-visible,input:focus-visible,.match:focus-visible{outline:2px solid #43a885;outline-offset:-3px}
+input{flex:1;min-inline-size:0;min-block-size:44px;background:transparent;color:inherit;border:0;font:inherit;padding:.45rem .75rem}
+input::-webkit-search-cancel-button{-webkit-appearance:none}
+[hidden]{display:none!important}
+#summary{margin:.65rem .15rem .25rem;font-size:.95rem}
+ul{list-style:none;padding:0;margin:0}
+.match{inline-size:100%;min-block-size:44px;text-align:start;padding:.55rem .75rem;margin:.13rem 0;border:1px solid #516679;border-radius:.65rem;background:#243240;color:#f5f7fb}
+.match:hover{background:#324558}
+mark{color:#102a23;background:#b9f4dc;border-radius:.2em}
+#picked{margin:.75rem .15rem 0}
+@media (prefers-reduced-motion:reduce){.pill{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Exercise library</h1>
+<p>Try “row” or “squat”. This demo filters sample names on this page.</p>
+<div class="search" id="search" role="search" aria-label="Exercise library">
+  <div class="pill">
+    <button class="round" type="button" id="open" aria-label="Open exercise search" aria-expanded="false" aria-controls="query summary results">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
+    </button>
+    <input id="query" type="search" aria-label="Search exercises" placeholder="Search exercises" autocomplete="off" hidden>
+    <button class="round" type="button" id="close" aria-label="Close and clear search" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <p id="summary" role="status" hidden></p>
+  <ul id="results" aria-label="Matching exercises" hidden></ul>
+  <p id="picked" role="status"></p>
+</div>
+</main>
+<script>
+const region=document.getElementById('search');
+const openButton=document.getElementById('open');
+const closeButton=document.getElementById('close');
+const query=document.getElementById('query');
+const summary=document.getElementById('summary');
+const results=document.getElementById('results');
+const picked=document.getElementById('picked');
+const exercises=['Goblet squat','Bodyweight squat','Dumbbell row','Cable row','Push-up','Dead bug'];
+
+function render(){
+  const q=query.value.trim().toLowerCase();
+  results.replaceChildren();
+  picked.textContent='';
+  if (!q) { summary.textContent='Type an exercise name.'; return; }
+  const matches=exercises.filter(name=>name.toLowerCase().includes(q));
+  summary.textContent=matches.length ? matches.length+(matches.length===1?' match.':' matches.') : 'No matches. Try another exercise name.';
+  for (const name of matches){
+    const row=document.createElement('li');
+    const btn=document.createElement('button');
+    const match=document.createElement('mark');
+    const at=name.toLowerCase().indexOf(q);
+    btn.type='button';
+    btn.className='match';
+    match.textContent=name.slice(at,at+q.length);
+    btn.append(name.slice(0,at),match,name.slice(at+q.length));
+    btn.addEventListener('click',()=>{picked.textContent='Selected: '+name+'. (Demo only.)';});
+    row.append(btn);
+    results.append(row);
+  }
+}
+function expand(){
+  region.classList.add('open');
+  openButton.setAttribute('aria-expanded','true');
+  openButton.hidden=true;
+  query.hidden=closeButton.hidden=summary.hidden=results.hidden=false;
+  render();
+  query.focus();
+}
+function collapse(){
+  region.classList.remove('open');
+  query.value='';
+  summary.textContent='';
+  results.replaceChildren();
+  picked.textContent='';
+  query.hidden=closeButton.hidden=summary.hidden=results.hidden=true;
+  openButton.hidden=false;
+  openButton.setAttribute('aria-expanded','false');
+  openButton.focus();
+}
+openButton.addEventListener('click',expand);
+closeButton.addEventListener('click',collapse);
+query.addEventListener('input',render);
+region.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && !query.hidden){
+    event.preventDefault();
+    collapse();
+  }
+});
+</script>
+</body>
+</html>

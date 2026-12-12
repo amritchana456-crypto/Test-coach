@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button press</title><style>
+* { box-sizing:border-box } :root { color-scheme:dark; font: 1rem/1.5 system-ui,sans-serif; background:#0b0b0f; color:#f3f3f6 }
+main { max-width:32rem; margin:clamp(2rem,10vw,6rem) auto; padding:0 1rem } section { background:#191920; padding:1.25rem; border-radius:1rem }
+button { min-height:44px; margin:.25rem .25rem .25rem 0; border:0; border-radius:.6rem; padding:.55rem .85rem; font:inherit; font-weight:650; color:#121018; background:#c9bffa; cursor:pointer }
+button:focus-visible { outline:3px solid #fff; outline-offset:3px } button[aria-disabled=true] {opacity:.72;cursor:default}
+.primary { transition:transform 130ms ease, background 130ms ease } .primary:active { transform:scale(.97); background:#ded6ff }
+.hint { color:#bfbfcd } [hidden] {display:none!important} .static:active {background:#ded6ff}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none!important; transition:none!important } .primary:active {transform:none} }
+</style><main><h1>Button press</h1><p class="hint">Tap both. The first uses a small press; the second changes color without moving.</p><section><button class="primary">Press feedback</button><button class="static">Color only</button><p id="result" role="status">No taps yet.</p></section></main><script>let taps=0; document.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{document.querySelector('#result').textContent=button.textContent+' registered ('+(++taps)+').';}));</script></html>

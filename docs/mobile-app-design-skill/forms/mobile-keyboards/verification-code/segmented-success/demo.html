@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification code motion · UI demo</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:1rem/1.5 system-ui,sans-serif;background:#0d0e12;color:#f6f7fb}
+body{margin:0;min-block-size:100svh;display:grid;place-items:center;padding:1rem}
+main{width:min(100%,27rem)}
+.card{position:relative;overflow:hidden;padding:clamp(1rem,5vw,2rem);background:#161820;border:1px solid #343943;border-radius:1.35rem}
+.eyebrow{margin:0 0 .45rem;color:#ffc498;font-size:.78rem;font-weight:650;letter-spacing:.11em;text-transform:uppercase}
+h1{font-size:clamp(1.45rem,6vw,2rem);line-height:1.15;margin:0 0 .55rem}
+.hint{margin:0;color:#c6cbd5}
+label{display:block;font-weight:600;margin-block-end:.35rem}
+.controls{margin-block:1.2rem}
+select,button,input{font:inherit}
+select{max-inline-size:100%;min-block-size:44px;background:#232631;color:#f6f7fb;border:1px solid #555e6f;border-radius:.65rem;padding:.3rem .6rem}
+.stage{display:grid;place-items:center;min-block-size:5.2rem;margin-block:.1rem .7rem;position:relative}
+.field{position:relative;grid-area:1/1;width:100%;max-inline-size:18rem}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;pointer-events:none}
+.slot{display:grid;place-items:center;min-block-size:54px;background:#20232d;border:1px solid #565e6d;border-radius:.75rem;font-weight:650;font-size:1.35rem}
+.field:focus-within .slot[data-active]{outline:2px solid #ffc498;outline-offset:2px}
+#code{position:absolute;inset:0;z-index:1;inline-size:100%;block-size:100%;margin:0;border:0;border-radius:.7rem;opacity:0}
+#code:focus-visible{outline:none}
+.bar{display:flex;flex-wrap:wrap;gap:.45rem;min-block-size:44px;margin-block:.75rem 0}
+button{min-block-size:44px;padding:.42rem .8rem;cursor:pointer;background:#232631;color:#f6f7fb;border:1px solid #5a6273;border-radius:.65rem}
+button:disabled{cursor:default;opacity:.6}
+button:focus-visible,select:focus-visible,#success:focus-visible{outline:2px solid #ffc498;outline-offset:3px}
+#check{background:#ffcbab;color:#291d18;border-color:#ffcbab;font-weight:650}
+#status{min-block-size:3rem;margin:.5rem 0 0;color:#d0d5df}
+#status[data-error]{color:#ffb6b1}
+#success{grid-area:1/1;z-index:1;display:grid;place-items:center;inline-size:60px;block-size:60px;border-radius:1rem;border:1px solid #5ce4ac;background:#16332b;color:#a8ffdb;font-size:1.8rem;box-shadow:0 0 2rem #36c88f48}
+.stage[data-done] .field{pointer-events:none;animation:fold 180ms ease-in both}
+.stage[data-done] #success{animation:land 250ms 90ms backwards cubic-bezier(.15,.9,.4,1.15)}
+@keyframes fold{to{transform:scaleX(.22) scaleY(.82);opacity:0}}
+@keyframes land{from{transform:scale(.75) rotate(-8deg);opacity:0}to{transform:scale(1);opacity:1}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  .stage[data-done] .field{animation:none;visibility:hidden}
+  .stage[data-done] #success{animation:none}
+}
+@media (forced-colors:active){
+  .slots{visibility:hidden}
+  #code{opacity:1;appearance:auto;border:1px solid CanvasText;padding:.5rem}
+  #code:focus-visible{outline:2px solid Highlight}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="card" aria-labelledby="title">
+  <p class="eyebrow">Interaction study · mock data</p>
+  <h1 id="title">Enter a code</h1>
+  <p class="hint">Try any four digits. This simulates the result; nothing is sent or verified.</p>
+  <div class="controls">
+    <label for="scenario">Simulated result</label>
+    <select id="scenario">
+      <option value="success">Success</option>
+      <option value="wrong">Incorrect code</option>
+      <option value="expired">Expired code</option>
+      <option value="offline">Connection error</option>
+    </select>
+  </div>
+  <form id="form" novalidate>
+    <label for="code">Four-digit demo code</label>
+    <div class="stage" id="stage">
+      <div class="field" id="field">
+        <div class="slots" aria-hidden="true"><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span></div>
+        <input id="code" type="text" inputmode="numeric" autocomplete="off" aria-describedby="status" spellcheck="false">
+      </div>
+      <div id="success" aria-hidden="true" hidden>✓</div>
+    </div>
+    <div class="bar">
+      <button id="check" type="submit">Check code</button>
+      <button id="resend" type="button">Demo resend</button>
+      <button id="reset" type="button" hidden>Try again</button>
+    </div>
+    <p id="status" role="status">Ready for a sample code.</p>
+  </form>
+</section>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const code=byId('code'),stage=byId('stage'),status=byId('status'),form=byId('form');
+const check=byId('check'),resend=byId('resend'),reset=byId('reset'),success=byId('success'),scenario=byId('scenario');
+const slots=[...document.querySelectorAll('.slot')];
+let timer=null,done=false;
+function message(text,error=false){
+  status.textContent=text;
+  status.toggleAttribute('data-error',error);
+  if(error)code.setAttribute('aria-invalid','true');else code.removeAttribute('aria-invalid');
+}
+function render(){
+  const index=Math.min(3,code.selectionStart??0);
+  slots.forEach((s,i)=>{s.textContent=code.value[i]??'';s.toggleAttribute('data-active',i===index)});
+}
+function stop(){
+  if(timer!==null)clearTimeout(timer);
+  timer=null;check.disabled=done;
+}
+function startOver(text){
+  done=false; stop();
+  stage.removeAttribute('data-done');success.hidden=true;code.disabled=false;
+  check.hidden=resend.hidden=false;reset.hidden=true;
+  code.value='';message(text);code.focus();render();
+}
+function verify(){
+  if(timer!==null||done)return;
+  if(code.value.length!==4){message('Enter all four sample digits.',true);code.focus();return;}
+  const result=scenario.value;
+  check.disabled=true;message('Checking the sample code…');
+  timer=setTimeout(()=>{
+    timer=null;
+    if(result==='success'){
+      done=true;code.value='';render();success.hidden=false;stage.setAttribute('data-done','');
+      reset.hidden=false;reset.focus();code.disabled=true;check.hidden=resend.hidden=true;
+      message('Demo complete. No real verification took place.');
+    }else{
+      check.disabled=false;
+      const text={wrong:'Incorrect sample code. Edit it and try again.',expired:'Sample code expired. Simulate sending a new one.',offline:'Connection error (simulated). Try again.'}[result];
+      message(text,result==='wrong');
+    }
+  },320);
+}
+code.addEventListener('input',()=>{
+  const raw=code.value,pos=code.selectionStart??raw.length;
+  const clean=raw.replace(/[^0-9]/g,'').slice(0,4);
+  if(clean!==raw){code.value=clean;const at=Math.min(4,raw.slice(0,pos).replace(/[^0-9]/g,'').length);code.setSelectionRange(at,at);}
+  stop();message('Ready for a sample code.');render();
+});
+for(const event of ['focus','click','keyup','select'])code.addEventListener(event,render);
+scenario.addEventListener('change',()=>{if(!done){stop();message('Ready for a sample code.');}});
+form.addEventListener('submit',event=>{event.preventDefault();verify();});
+resend.addEventListener('click',()=>startOver('Sample reset. No message was sent.'));
+reset.addEventListener('click',()=>startOver('Ready for a new sample code.'));
+render();
+</script>
+</body>
+</html>

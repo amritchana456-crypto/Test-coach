@@ -1,0 +1,25 @@
+wing: test_coach
+rooms:
+- name: design
+  description: Files from design/
+  keywords:
+  - design
+  - design
+- name: documentation
+  description: Files from docs/
+  keywords:
+  - documentation
+  - docs
+- name: graphify_out
+  description: Files from graphify-out/
+  keywords:
+  - graphify_out
+  - graphify-out
+- name: research
+  description: Files from references/
+  keywords:
+  - research
+  - references
+- name: general
+  description: Files that don't fit other rooms
+  keywords: []

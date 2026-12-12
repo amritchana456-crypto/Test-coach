@@ -1,0 +1,15 @@
+# Five feedback details: runnable examples
+
+Source: supplied Ahmed Saad clip (1000085509.mp4), narration cross-checked against the five before/after scenes. No source code was visible. [Run the original standalone demo](demo.html): one HTML file, inline CSS and JavaScript, no libraries or network calls. It does not charge, create an account, or delete files.
+
+| Time | What the clip teaches | Existing guide and demo behavior |
+| --- | --- | --- |
+| 0:07–0:18 | A silent payment makes people wonder whether to tap again. | [Press feedback](../../../motion/button-press/README.md) acknowledges immediately; the demo changes to Processing, blocks repeat starts, then shows a simulated success or failure. A press never means the payment succeeded. |
+| 0:24–0:36 | A spinner by itself doesn't reserve the space the content needs. | [Skeletons](../../../preloaders/skeletons/README.md): the demo replaces a same-size placeholder with the card. Static shapes are enough; don't make an already-ready card wait for animation. |
+| 0:39–0:54 | A generic error after submit leaves the person guessing. | [Inline validation](../../../feedback/ui-states/form-validation/README.md): identify the field, explain a fix, and update it while the person corrects it. Don't mark incomplete typing wrong on the first keystroke. The demo checks a fictional email's format, not a real account. |
+| 0:57–1:08 | A routine remove is easier to recover from with Undo. | [Toast with Undo](../../../feedback/notification-surfaces/toast-with-undo/README.md). The clip's toast is timed; the demo keeps an inline Undo beside each removed item so the recovery route stays reachable. Use real Undo only when reversal is supported. Keep confirmation for genuinely irreversible actions. |
+| 1:13–1:24 | Copying is quiet; a local check and a word make the result clear. | [Clipboard copy](../../../feedback/clipboard-copy/README.md): show Copied only after the actual clipboard write resolves; put the control back without losing focus. The demo offers selectable text if the clipboard is unavailable. Use localhost or HTTPS for a reliable secure context. [MDN Clipboard.writeText](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText). |
+
+**Tested in Chromium:** 320 and 390 CSS px touch views with reduced motion; keyboard use; pending/success/failure; equal card slot height before and during loading; field correction; more than one independent undo; clipboard success, label reset and permission-denied fallback. These are demo checks, not a production verification.
+
+**Reference check:** [shadcn/ui Skeleton](https://ui.shadcn.com/docs/components/base/skeleton), [Field](https://ui.shadcn.com/docs/components/base/field), and [Sonner](https://ui.shadcn.com/docs/components/radix/sonner) are optional primitives. [Magic UI Animated List](https://magicui.design/docs/components/animated-list) and [React Bits Animated Content](https://reactbits.dev/animations/animated-content) are visual examples, not implementations for loading, validation, undo or clipboard confirmation.

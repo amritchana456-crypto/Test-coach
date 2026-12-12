@@ -1,0 +1,14 @@
+# Layout
+- [Responsive layouts](responsive-layouts/README.md)
+- [Spacing and borders](spacing-and-borders/README.md)
+- [CSS sizing units](css-sizing-units/README.md)
+- [Grouped settings](grouped-settings/README.md)
+- [Overlap for space](overlap-for-space/README.md)
+- [Featured card](featured-card/README.md)
+- [Metric cards](metric-cards/README.md)
+- [Agenda dashboard](agenda-dashboard/README.md)
+- [Action-queue dashboard](action-queue-dashboard/README.md)
+- [Profile with content panels](profile-content/README.md)
+- [Activity calendar heatmap](activity-calendar-heatmap/README.md)
+- [Card layout chooser](card-layouts/README.md): ten examples mapped by task, priority, structure and styling.
+- [Mobile dashboard chooser](mobile-dashboard/README.md): choose the first action or answer before arranging metrics and cards.

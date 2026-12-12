@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five UI feedback details</title>
+<style>
+:root{color-scheme:light dark;--paper:#fcfaf5;--card:#fff;--ink:#221c18;--soft:#5a5149;--line:#857b72;--primary:#123d32;--on:#fff;--error:#a12c28;--ghost:#ddd8cd}
+@media(prefers-color-scheme:dark){:root{--paper:#181613;--card:#23201d;--ink:#f7f0e9;--soft:#e0d3c8;--line:#a99b8f;--primary:#a9e3cb;--on:#182b24;--error:#ffb4ad;--ghost:#4b4540}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(100%,52rem);margin:auto;padding:2rem 1rem 4rem}section{margin-top:1rem;padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:1rem}
+h1,h2,p{margin:0 0 .6rem}h1{line-height:1.13}h2{font-size:1.16rem}.hint{color:var(--soft)}.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.45rem 0}
+button,input{font:inherit}button{min-block-size:44px;padding:.45rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--primary);color:var(--on);border-color:transparent}button:active:not(:disabled){transform:translateY(1px)}button[aria-disabled=true],button:disabled{opacity:.64;cursor:default}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}button.primary:focus-visible{outline-color:var(--ink)}
+input:not([type=checkbox]){min-block-size:44px;max-inline-size:100%;padding:.4rem .55rem;border:1px solid var(--line);border-radius:.4rem;background:var(--paper);color:var(--ink)}
+[aria-invalid=true]{border:2px solid var(--error)!important}.error{color:var(--error)}.status{min-block-size:1.5em;margin:.4rem 0 0}.card-slot{min-block-size:110px;padding:.75rem;border:1px solid var(--line);border-radius:.7rem}.card-slot p{margin:0}
+.ghost{display:block;background:var(--ghost);border-radius:.35rem;block-size:.8rem;margin:.5rem 0}.ghost:last-child{width:65%}
+.file{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;margin:.5rem 0}.file span{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){button:active:not(:disabled){transform:none}}
+</style>
+</head>
+<body><main>
+<h1>Five UI feedback details</h1>
+<p class="hint">Standalone demo. No payment, account creation, file deletion, or network request takes place. Use a localhost or HTTPS preview for automatic clipboard access.</p>
+<section aria-labelledby="press-title">
+<h2 id="press-title">1. Give feedback on press</h2>
+<p class="hint">Respond immediately, prevent a double submit, and confirm only after the outcome.</p>
+<div class="row"><button id="pay" class="primary">Simulate payment</button><label><input id="fail-pay" type="checkbox"> Simulate failure</label></div>
+<p id="pay-status" class="status" role="status"></p>
+</section>
+<section aria-labelledby="loading-title">
+<h2 id="loading-title">2. Show the shape while loading</h2>
+<p class="hint">The placeholder takes the same space as the card it replaces.</p>
+<div class="row"><button id="reload">Load sample card</button></div>
+<p id="load-status" class="status" role="status"></p>
+<div id="card-slot" class="card-slot" aria-busy="false">
+<div id="placeholder" aria-hidden="true" hidden><span class="ghost" style="width:35%"></span><span class="ghost" style="width:82%"></span><span class="ghost"></span></div>
+<div id="sample"><strong>Weekly notes</strong><p>Three updates are ready to review.</p></div>
+</div>
+</section>
+<section aria-labelledby="form-title">
+<h2 id="form-title">3. Validate next to the field</h2>
+<form id="example-form" novalidate>
+<label for="email">Example email</label>
+<p id="email-hint" class="hint">Use a fictional address like reader@example.com.</p>
+<input id="email" type="email" required autocomplete="off" aria-describedby="email-hint email-error">
+<p id="email-error" class="error"></p>
+<button type="submit">Check address</button>
+<p id="form-status" class="status" role="status"></p>
+</form>
+</section>
+<section aria-labelledby="undo-title">
+<h2 id="undo-title">4. Let people undo a reversible action</h2>
+<p class="hint">Each sample item can be restored. Nothing is deleted permanently.</p>
+<ul id="files">
+<li><div class="file"><span>Outline.pdf</span><button aria-label="Remove Outline.pdf">Remove</button></div></li>
+<li><div class="file"><span>Notes.txt</span><button aria-label="Remove Notes.txt">Remove</button></div></li>
+</ul>
+<p id="undo-status" class="status" role="status"></p>
+</section>
+<section aria-labelledby="copy-title">
+<h2 id="copy-title">5. Confirm quiet actions</h2>
+<label for="copy-value">Sample share link</label>
+<div class="row"><input id="copy-value" type="text" readonly value="https://example.com/preview">
+<button id="copy" aria-label="Copy sample share link">Copy link</button></div>
+<p id="copy-status" class="status" role="status"></p>
+</section>
+</main><script>
+const byId=id=>document.getElementById(id);
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms)); // Simulates request latency, not animation.
+const pay=byId('pay');
+let paying=false;
+pay.addEventListener('click',async()=>{
+ if(paying)return;
+ paying=true;const fail=byId('fail-pay').checked;
+ pay.setAttribute('aria-disabled','true');pay.textContent='Processing…';
+ byId('pay-status').textContent='Processing sample payment.';
+ await wait(650);
+ byId('pay-status').textContent=fail?'Sample payment failed. You can try again.':'Sample payment confirmed. No money was charged.';
+ pay.textContent=fail?'Try again':'Run again';pay.removeAttribute('aria-disabled');paying=false;
+});
+const reload=byId('reload');
+let loading=false;
+reload.addEventListener('click',async()=>{
+ if(loading)return;
+ loading=true;
+ reload.setAttribute('aria-disabled','true');byId('card-slot').setAttribute('aria-busy','true');
+ byId('load-status').textContent='Loading sample card.';
+ byId('placeholder').hidden=false;byId('sample').hidden=true;
+ await wait(800);
+ byId('placeholder').hidden=true;byId('sample').hidden=false;
+ byId('card-slot').setAttribute('aria-busy','false');byId('load-status').textContent='Sample card loaded.';
+ reload.removeAttribute('aria-disabled');loading=false;
+});
+const email=byId('email'),formStatus=byId('form-status');
+let showFeedback=false;
+function validate(){
+ const message=email.validity.valueMissing?'Enter an example email.':email.validity.typeMismatch?'Use an address like reader@example.com.':'';
+ email.toggleAttribute('aria-invalid',Boolean(message));
+ if(message)email.setAttribute('aria-invalid','true');
+ byId('email-error').textContent=message;
+ return !message;
+}
+email.addEventListener('blur',()=>{if(email.value || showFeedback){showFeedback=true;validate()}});
+email.addEventListener('input',()=>{formStatus.textContent='';if(showFeedback)validate()});
+byId('example-form').addEventListener('submit',e=>{
+ e.preventDefault();showFeedback=true;
+ if(!validate()){formStatus.textContent='';email.focus();return;}
+ formStatus.textContent='Address format looks good. Nothing was sent.';
+});
+for(const button of byId('files').querySelectorAll('button')){
+ const name=button.previousElementSibling.textContent;let removed=false;
+ button.addEventListener('click',()=>{
+  removed=!removed;
+  button.textContent=removed?'Undo':'Remove';
+  button.setAttribute('aria-label',(removed?'Undo removal of ':'Remove ')+name);
+  button.previousElementSibling.textContent=removed?'Removed: '+name:name;
+  byId('undo-status').textContent=removed?name+' removed. Undo is available.':name+' restored.';
+ });
+}
+const copy=byId('copy'),copyValue=byId('copy-value');
+let copyTimer,copying=false;
+copy.addEventListener('click',async()=>{
+ if(copying)return;copying=true;clearTimeout(copyTimer);copy.textContent='Copy link';
+ try{
+  await navigator.clipboard.writeText(copyValue.value);
+  copy.textContent='✓ Copied';
+  byId('copy-status').textContent='Sample link copied.';
+  copyTimer=setTimeout(()=>{copy.textContent='Copy link'},1800);
+ }catch{
+  copyValue.focus();copyValue.select();
+  byId('copy-status').textContent='Automatic copy unavailable. Copy the selected link manually.';
+ }finally{copying=false;}
+});
+</script>
+</body></html>

@@ -1,0 +1,5 @@
+# Unavailable slot hatch
+
+A diagonal hatch gives busy or unavailable times a shape cue instead of relying on gray text alone. Useful for appointment times, reserved seats or unavailable pickup windows when showing where the gaps are helps. If there are many unavailable options, a filter or list of available times may be clearer.
+
+Use real availability, not color or texture to invent a state. Show “Unavailable” unless the app actually knows the slot is booked. Do not reveal who booked it. Keep the status readable; if the unavailable times should be discoverable to screen readers, render them with a readable name and status instead of relying on keyboard focus. A non-selectable row must never reserve anything. Hide the hatch and verify the meaning still survives, even in forced colors and on small screens. [WCAG Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color) explains why text or shape must carry the meaning too. [Magic UI Striped Pattern](https://magicui.design/docs/components/striped-pattern) is a visual reference only; it doesn't manage availability.

@@ -1,0 +1,5 @@
+# Detent dial
+
+The clip shows a rotary zoom control, a percentage readout and separate minus/plus keys. The visible value briefly passes through 158% then settles at 175%; the reel's title suggests mechanical-style stops, but the exact snap logic is not verified. Different from a linear slider: a circular gesture maps to a bounded value.
+
+Use when a round control makes sense, e.g. an image editor with familiar zoom stops, and first compare with a [precision slider](../README.md) or plain plus/minus. Show the real value and unit during adjustment. Use meaningful stops only where appropriate; don't make an otherwise valid exact value impossible. Keep plus/minus or direct numeric entry, keyboard operation and a visible focus indicator. Do not wrap end-to-start unexpectedly. Test interrupted drags, min/max, exact entry, thumb reach and a non-rotating reduced-motion version. [shadcn/ui Slider](https://ui.shadcn.com/docs/components/base/slider) is a linear baseline, not a rotary implementation.

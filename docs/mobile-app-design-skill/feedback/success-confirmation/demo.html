@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-in feedback</title><style>
+* { box-sizing:border-box } :root { color-scheme:dark; font: 1rem/1.5 system-ui,sans-serif; background:#0b0b0f; color:#f3f3f6 }
+main { max-width:32rem; margin:clamp(2rem,10vw,6rem) auto; padding:0 1rem } section { background:#191920; padding:1.25rem; border-radius:1rem }
+button { min-height:44px; margin:.25rem .25rem .25rem 0; border:0; border-radius:.6rem; padding:.55rem .85rem; font:inherit; font-weight:650; color:#121018; background:#c9bffa; cursor:pointer }
+button:focus-visible { outline:3px solid #fff; outline-offset:3px } button[aria-disabled=true] {opacity:.72;cursor:default}
+.primary { transition:transform 130ms ease, background 130ms ease } .primary:active { transform:scale(.97); background:#ded6ff }
+.hint { color:#bfbfcd } [hidden] {display:none!important} 
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none!important; transition:none!important } .primary:active {transform:none} }
+</style><main><h1>Check-in feedback</h1><p class="hint">This demo doesn’t send a message. Use the checkbox to try the error state.</p><section><label><input id="fail" type="checkbox"> Simulate a failure</label><p><button class="primary" id="send">Send check-in</button><button id="reset">Reset</button></p><p id="result" role="status">Ready to send.</p></section></main><script>const el=id=>document.getElementById(id); let pending=false, sent=false, timer;
+function status(text){el('result').textContent=text;} function busy(v){el('send').setAttribute('aria-disabled',String(v));}
+el('send').onclick=()=>{if(pending||sent)return; pending=true;busy(true); const fail=el('fail').checked; status('Sending…'); timer=setTimeout(()=>{pending=false;sent=!fail;busy(sent);status(fail?'Couldn’t send. Try again.':'Check-in sent to your coach (demo).');},650);};
+el('reset').onclick=()=>{clearTimeout(timer);pending=false;sent=false;busy(false);status('Ready to send.');el('send').focus();};</script></html>

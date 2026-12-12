@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refraction, rim and reflection</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100c0a;color:#fff4ed;font:16px/1.5 system-ui,sans-serif}main{width:min(100%,470px);margin:auto;padding:16px}h1{font-size:clamp(23px,6vw,32px);line-height:1.15;margin:6px 0 12px}.stage{position:relative;overflow:hidden;border-radius:22px;border:1px solid #6c5345;aspect-ratio:360/460;background:#221611}svg,canvas{position:absolute;inset:0;width:100%;height:100%}canvas{pointer-events:none}.stages{position:absolute;top:3%;left:0;right:0;display:flex;justify-content:center;gap:4px;padding:0 6px}button{font:inherit;color:inherit;background:#211916;border:1px solid #a48a79;border-radius:100px;min-height:44px;padding:4px 9px;cursor:pointer}button[aria-pressed=true]{color:#241914;background:#ffede1;border-color:#ffede1}button:focus-visible,input:focus-visible{outline:2px solid #ffe086;outline-offset:3px}.stages button{font-size:clamp(10px,2.9vw,13px)}.words{position:absolute;left:8%;right:8%;top:77%;text-align:center;pointer-events:none;font-size:clamp(12px,4vw,16px);font-weight:700;text-shadow:0 1px 3px #000,0 1px 6px #000}.status{position:absolute;top:17%;left:0;right:0;text-align:center;pointer-events:none;font-size:13px;font-weight:650;text-shadow:0 1px 4px #000,0 1px 6px #000}.panel{position:absolute;left:8%;right:8%;bottom:8%;display:grid;grid-template-columns:1fr 1fr;gap:6px}.panel button{font-size:clamp(10px,3vw,14px);background:#201915cd;border-color:#cfbdb3;padding:3px}.panel button[aria-pressed=true]{color:#211510;background:#fff2e4}.volume{position:absolute;left:13%;right:13%;bottom:1%;width:74%;height:28px;accent-color:#ffe8d9;margin:0}.panel[hidden],.volume[hidden],.status[hidden],.words[hidden]{display:none}.light{margin:10px 0;display:flex;align-items:center;gap:10px;min-height:44px}.light input{min-width:40px;flex:1;accent-color:#ffd8bc}.note{font-size:14px;color:#e1cfc3;margin:7px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(forced-colors:active){canvas{display:none}.words,.status{background:Canvas;color:CanvasText;text-shadow:none}button[aria-pressed=true]{border:2px solid Highlight}}
+</style>
+<main><h1>Refraction, rim and reflection</h1>
+<div class="stage">
+<svg id="art" viewBox="0 0 360 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<radialGradient id="bg" cx=".35" cy=".35" r=".8"><stop stop-color="#573323"/><stop offset="1" stop-color="#120c09"/></radialGradient>
+<linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#5a4839"/><stop offset=".14" stop-color="#fff5e3"/><stop offset=".46" stop-color="#ad9883"/><stop offset=".71" stop-color="#f8e6d1"/><stop offset="1" stop-color="#755f4e"/></linearGradient>
+<linearGradient id="pad" x2="1" y2=".6"><stop stop-color="#b39a81"/><stop offset=".52" stop-color="#e4d4bc"/><stop offset="1" stop-color="#988169"/></linearGradient>
+<pattern id="mesh" patternUnits="userSpaceOnUse" width="4" height="4"><circle cx="2" cy="2" r=".7" fill="#36251b" opacity=".55"/></pattern>
+</defs>
+<rect width="360" height="460" fill="url(#bg)"/>
+<ellipse cx="176" cy="419" rx="157" ry="19" fill="#140d09" opacity=".7"/>
+<path d="M56 265V181C56 88 109 52 183 53c83 1 124 55 124 131v97" fill="none" stroke="#38291f" stroke-width="31"/>
+<path d="M56 272V181C56 88 109 52 183 53c83 1 124 55 124 131v97" fill="none" stroke="url(#metal)" stroke-width="25"/>
+<path d="M65 193C65 111 111 64 183 64c77 0 111 57 115 131" fill="none" stroke="#cbb8a4" stroke-width="18"/>
+<path d="M65 193C65 111 111 64 183 64c77 0 111 57 115 131" fill="none" stroke="url(#mesh)" stroke-width="16"/>
+<rect x="36" y="214" width="102" height="194" rx="50" fill="url(#pad)" stroke="#e4d2bb" stroke-width="2"/>
+<rect x="59" y="244" width="55" height="128" rx="27" fill="#322821"/>
+<rect x="169" y="209" width="109" height="201" rx="53" fill="url(#pad)"/>
+<rect x="201" y="198" width="129" height="221" rx="51" fill="url(#metal)" stroke="#f8dfc7" stroke-width="2"/>
+<rect x="209" y="204" width="114" height="209" rx="46" fill="url(#pad)" stroke="#46372c" stroke-width="2"/>
+<path d="M218 255Q217 219 246 213" fill="none" stroke="#fcf1dd" stroke-width="2"/>
+<text x="238" y="324" font-size="21" font-family="Georgia,serif" fill="#fff0d3">audio</text>
+</svg>
+<canvas id="screen" width="360" height="460" aria-hidden="true"></canvas>
+<div class="stages" role="group" aria-label="Compare glass layers"><button aria-pressed="true" data-stage="0">Blur</button><button aria-pressed="false" data-stage="1">1 Refraction</button><button aria-pressed="false" data-stage="2">2 Rim</button><button aria-pressed="false" data-stage="3">3 Reflection</button><button aria-pressed="false" data-stage="4">Controls</button></div>
+<span id="words" class="words">Frosted blur baseline</span>
+<span id="status" class="status" hidden>Headphones · 84%</span>
+<div id="panel" class="panel" role="group" aria-label="Simulated listening modes" hidden><button aria-pressed="true">Noise Cancelling</button><button aria-pressed="false">Transparency</button></div>
+<label for="volume" class="sr">Demo volume</label><input id="volume" class="volume" type="range" min="0" max="100" value="60" hidden>
+</div>
+<label class="light">Move the glint <input id="light" type="range" min="0" max="100" value="65" disabled></label>
+<p id="note" class="note" role="status">Blur softens the lines without lens-style bending.</p>
+<p class="note">Original HTML study with drawn headphones. The controls are simulated; no audio or hardware is changed.</p>
+</main>
+<script>
+const W=360,H=460, canvas=document.querySelector('#screen'), ctx=canvas.getContext('2d'),
+      art=document.querySelector('#art'), source=document.createElement('canvas'), s=source.getContext('2d',{willReadFrequently:true}),
+      tabs=[...document.querySelectorAll('[data-stage]')], light=document.querySelector('#light'),
+      words=document.querySelector('#words'), panel=document.querySelector('#panel'),
+      statusPill=document.querySelector('#status'), volume=document.querySelector('#volume'), note=document.querySelector('#note');
+source.width=W;source.height=H;
+let stage=0, pixels, blurred, queued=false;
+const titles=['Frosted blur baseline','Refraction','Refraction + rim','Refraction + rim + reflection',''];
+const notes=['Blur softens the lines without lens-style bending.','The center samples inward to magnify. Near the edge, the sampling offset changes sharply.','A thin, directional rim makes the lens edge easier to see.','A small glint slides along the top edge when you move the slider.','Device status, listening mode and volume sit on separate glass surfaces.'];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const shape=(x,y,w,h,r)=>Math.hypot(Math.max(Math.abs(x)-w/2+r,0),Math.max(Math.abs(y)-h/2+r,0))+Math.min(Math.max(Math.abs(x)-w/2+r,Math.abs(y)-h/2+r),0)-r;
+// Each lens resamples only its known artwork. Labels and controls stay in HTML.
+function lens(target,cx,cy,w,h,r){
+  const glintX=cx+(Number(light.value)/100-.5)*w*.82;
+  for(let y=Math.max(0,Math.floor(cy-h/2-1));y<Math.min(H,cy+h/2+1);y++)for(let x=Math.max(0,Math.floor(cx-w/2-1));x<Math.min(W,cx+w/2+1);x++){
+    const dx=x+.5-cx,dy=y+.5-cy,d=shape(dx,dy,w,h,r),aa=1-smooth(-.8,.8,d);if(!aa)continue;
+    const edge=smooth(-15,-1,d);
+    const nx=shape(dx+1,dy,w,h,r)-shape(dx-1,dy,w,h,r),ny=shape(dx,dy+1,w,h,r)-shape(dx,dy-1,w,h,r);
+    const sx=stage? x-dx*.09+nx*4*edge:x, sy=stage?y-dy*.09+ny*4*edge:y;
+    const ix=clamp(Math.round(sx),0,W-1),iy=clamp(Math.round(sy),0,H-1),to=(y*W+x)*4,from=(iy*W+ix)*4;
+    const rim=stage>=2? (1-smooth(.2,2.2,-d))*(ny<0?.36:.16):0;
+    const glint=stage>=3?Math.exp(-((x-glintX)**2/(w*.20)**2+(dy+h/2-2)**2/14))*.68:0;
+    const glow=clamp(rim+glint,0,.92),src=stage?pixels:blurred;
+    for(let c=0;c<3;c++){
+      const tint=stage?src[from+c]*.79+[34,27,22][c]:src[from+c]*.74+53;
+      target[to+c]=target[to+c]*(1-aa)+((1-glow)*tint+glow*255)*aa;
+    }
+  }
+}
+function draw(){
+  queued=false;if(!pixels || !ctx)return;
+  const frame=new ImageData(new Uint8ClampedArray(pixels),W,H);
+  if(stage===4){lens(frame.data,180,85,157,31,15);lens(frame.data,180,362,310,48,24);lens(frame.data,180,434,310,26,13)}
+  else lens(frame.data,185,300,224,70,stage===0?13:35);
+  ctx.putImageData(frame,0,0);
+}
+function redraw(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+function select(n){
+  stage=n;tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+  light.disabled=n<3; words.hidden=n===4; words.textContent=titles[n];
+  panel.hidden=statusPill.hidden=volume.hidden=n!==4;note.textContent=notes[n];redraw();
+}
+tabs.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+panel.querySelectorAll('button').forEach(b=>b.onclick=()=>panel.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))));
+light.addEventListener('input',redraw);
+const src=new Image();
+src.onload=()=>{
+  s.drawImage(src,0,0,W,H);pixels=s.getImageData(0,0,W,H).data;
+  s.save();s.filter='blur(3px)';s.drawImage(src,0,0,W,H);s.restore();
+  blurred=s.getImageData(0,0,W,H).data;redraw();
+};
+src.onerror=()=>{note.textContent='Art only: the lens preview could not load.';tabs.forEach(b=>b.disabled=true)};
+src.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(art));
+</script></html>

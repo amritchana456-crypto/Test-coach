@@ -1,0 +1,5 @@
+# Fanned card preview
+
+A front invitation card stays readable while angled cards peek out from behind. Unlike a [swipe deck](../swipe-deck/README.md), the peek may simply signal a collection; unlike a [screen card stack](../../../motion/screen-transitions/card-stack/README.md), it is not layered navigation.
+
+Use as a compact preview of an event collection, cover-art gallery or shared album only when one lead item is clear. If the rear cards are decorative, take them out of the reading and tab order. Give a clear “View all” or familiar browse option. If each item must be individually actionable, use a labeled carousel, list or grid instead of tiny overlapped hit areas. Don't put required date, location or actions only on a sliver. Use static layering for reduced motion; test narrow phones, long titles, and tap/focus behavior. [SmoothUI Apple Invites](https://smoothui.dev/docs/components/apple-invites) and [React Bits Card Swap](https://reactbits.dev/components/card-swap) are visual references, not accessibility or navigation primitives.

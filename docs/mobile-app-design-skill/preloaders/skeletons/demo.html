@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout skeleton</title><style>
+* { box-sizing:border-box } :root { color-scheme:dark; font: 1rem/1.5 system-ui,sans-serif; background:#0b0b0f; color:#f3f3f6 }
+main { max-width:32rem; margin:clamp(2rem,10vw,6rem) auto; padding:0 1rem } section { background:#191920; padding:1.25rem; border-radius:1rem }
+button { min-height:44px; margin:.25rem .25rem .25rem 0; border:0; border-radius:.6rem; padding:.55rem .85rem; font:inherit; font-weight:650; color:#121018; background:#c9bffa; cursor:pointer }
+button:focus-visible { outline:3px solid #fff; outline-offset:3px } button[aria-disabled=true] {opacity:.72;cursor:default}
+.primary { transition:transform 130ms ease, background 130ms ease } .primary:active { transform:scale(.97); background:#ded6ff }
+.hint { color:#bfbfcd } [hidden] {display:none!important} .bar{height:1rem;border-radius:.3rem;background:#3a3a48;margin:1rem 0;animation:pulse 1.4s ease-in-out infinite alternate}.short{width:55%}#card{min-height:8rem}@keyframes pulse{to{opacity:.55}}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none!important; transition:none!important } .primary:active {transform:none} }
+</style><main><h1>Workout skeleton</h1><p class="hint">Try a simulated slow response or failure. No network request is made.</p><button id="slow">Simulate loading</button><button id="fail">Simulate failure</button><p id="status" role="status">Ready.</p><section id="card"><div id="placeholder" aria-hidden="true" hidden><div class="bar short"></div><div class="bar"></div></div><div id="content"><strong>Upper-body strength</strong><p>4 exercises · About 45 minutes</p></div></section></main><script>const el=id=>document.getElementById(id); let timer;
+function load(fail){clearTimeout(timer); el('status').textContent='Loading…'; el('card').setAttribute('aria-busy','true'); el('placeholder').hidden=false; el('content').hidden=true; timer=setTimeout(()=>{el('placeholder').hidden=true; el('card').setAttribute('aria-busy','false'); el('content').hidden=fail; el('status').textContent=fail?'Couldn’t load. Try Simulate loading again.':'Workout loaded.';},850);}
+el('slow').onclick=()=>load(false); el('fail').onclick=()=>load(true);</script></html>

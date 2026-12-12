@@ -1,0 +1,3 @@
+# Fly-to-bin removal
+
+The clip shows a row's visual leaving toward a bin and the remaining rows closing the gap. This is feedback for removing an item, not the delete gesture itself. Start from the supported delete action; use an explicit confirmation for irreversible loss or a real Undo where available. Do not imply permanent deletion while a request is pending. Use a short decorative copy of the row and keep it out of focus after removal. Restore or reconcile on failure. If the bin is offscreen, or reduced motion is on, remove the effect and use a plain list update with a clear outcome. See [confirm delete](../../interactions/modals/recipes/confirm-delete/README.md) and [Undo toast](../notification-surfaces/toast-with-undo/README.md).

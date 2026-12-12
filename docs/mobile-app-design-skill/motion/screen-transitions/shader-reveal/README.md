@@ -1,0 +1,5 @@
+# Shader reveal
+
+A graphics effect can soften or warp the boundary between two real visual states. The clip shows a circular visual switching between themes. A shader is the rendering method, not a new navigation relationship: use the appropriate plain [transition](../README.md) first. A [circle reveal](../circle-reveal/README.md) can often tell the same story without WebGL.
+
+Use sparingly for a deliberate theme preview, media comparison or one prominent reveal. Do not gate route changes, form feedback or access to controls on shader completion. Start only when the destination is ready. Keep real text/controls in the ordinary interface; the graphics layer is optional. On repeated changes, cancel the stale effect and settle to the latest state. Use an instant state change on reduced motion and a plain fallback if rendering fails or WebGL is unavailable. Compare a static or CSS version first; test rapid changes, focus, low-powered phones and GPU/context loss. [SmoothUI Shader Reveal Transition](https://smoothui.dev/docs/components/shader-reveal-transition) is a WebGL implementation reference, not a runtime guarantee.
