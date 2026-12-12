@@ -1,0 +1,66 @@
+/* Bhullar / Coach — Design Tokens (Light Mode first)
+ * Mirrors BRAND_GUIDE.md. Dark Mode tokens will live under [data-theme="dark"].
+ */
+
+:root {
+  /* Base Neutrals */
+  --bg: #f3f3f5;
+  --surface: #ffffff;
+  --surface-2: #f7f7f8;
+  --border: rgba(12, 12, 12, 0.06);
+  --border-strong: rgba(12, 12, 12, 0.11);
+  --text: #0c0c0c;
+  --text-muted: #5f656b;
+  --icon-muted: #7c8288;
+
+  /* Signature Pastel Glow Palette */
+  --g-peach: #ffae87;
+  --g-yellow: #ffd768;
+  --g-pink: #ff6fae;
+  --g-blue: #5cb6ff;
+  --g-sky: #bde8f5;
+
+  /* Status Colors */
+  --success: #2fbf8a;
+  --success-soft: rgba(47, 191, 138, 0.13);
+  --success-text: #0f7653;
+  --warning: #f5a524;
+  --warning-soft: rgba(245, 165, 36, 0.14);
+  --warning-text: #8c5800;
+  --danger: #e5484d;
+  --danger-soft: rgba(229, 72, 77, 0.12);
+  --danger-text: #b42328;
+
+  /* Shapes & Shadows */
+  --radius-card: 28px;
+  --radius-sheet: 32px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 8px 30px rgba(12, 12, 12, 0.045),
+    0 1px 2px rgba(12, 12, 12, 0.03);
+  --shadow-float: 0 14px 40px rgba(12, 12, 12, 0.09),
+    0 2px 6px rgba(12, 12, 12, 0.04);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 380ms;
+
+  /* Glass surface fallback */
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.85);
+}
+
+/* Future Dark Mode placeholder — structure ready for Phase 5 */
+[data-theme="dark"] {
+  --bg: #0c0c0e;
+  --surface: #161619;
+  --surface-2: #1f1f24;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #f4f4f6;
+  --text-muted: #a1a6ad;
+  --icon-muted: #7c8288;
+  --glass-bg: rgba(22, 22, 25, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.12);
+}
